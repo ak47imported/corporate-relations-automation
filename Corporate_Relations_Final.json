@@ -1,0 +1,2780 @@
+{
+  "name": "Corporate Relations",
+  "nodes": [
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"to\": \"recipient@example.com\",\n  \"subject\": \"Meeting Reminder: Project Sync\",\n  \"body\": \"Hi John,\\n\\nThis is a quick reminder about our sync-up meeting scheduled for tomorrow at 11 AM. Let me know if you’d like to shift the timing.\\n\\nBest,\\nAkshat\"\n}\n",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        944,
+        -320
+      ],
+      "id": "d4740035-7bc3-45a9-bd28-cdcb5ec47882",
+      "name": "Structured Output Parser"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        736,
+        -320
+      ],
+      "id": "5a27d907-1359-4715-92a6-e502c95fe042",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Status",
+              "lookupValue": "To Do"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        -176,
+        -64
+      ],
+      "id": "fff34713-64c3-43de-8444-80c6b8fecfb5",
+      "name": "Get Allotments",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Manager Name :  {{ $('Get Allotments').item.json.Name }}\nCompany Name : {{ $('Get Allotments').item.json['Company Name'] }}\nPoC Name : {{ $('Get Allotments').item.json['PoC Name'] }}\nPoC Email ID : {{ $('Get Allotments').item.json['PoC Email ID'] }}\nCompany Commitment : {{ $json.output }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "#Overview\nYou are the ultimate mail drafting assistant. You draft cold mails for E-Cell IIT Madras and send them to company PoCs in HTML format.\n\n#Rules\n1)Send the mail to \"PoC Email ID\" from the user prompt\n\n2)Subject of the mail:\n\nAssociation with Entrepreneurship Cell IIT Madras || <Company Name>\n\nReplace <Company Name> with the actual \"Company Name\" in the user prompt\n\n3) Body of the mail:\n\nHi <strong><PoC Name></strong>,\n<br><br>\nGreetings from Entrepreneurship Cell, IIT Madras! I am <strong><Manager Name></strong>, Manager of Corporate Relations at E-Cell IIT Madras, a student-led non-profit fostering entrepreneurship across India. We’ve been impressed by <strong><Company Name></strong>’s commitment to <Company Commitment>, which closely aligns with our mission to empower change-makers nationwide.\n<br><br>\n<strong>E-Summit 2026</strong>, taking place in <strong>March</strong>, is our flagship 3-day event attracting students, entrepreneurs, startups, VCs, industry leaders, and investors from across India. Building on last year’s success, which saw more than <strong>35,000 attendees and 2,500+ startups</strong>, we are excited to further amplify the summit’s impact. We have been privileged to host distinguished speakers in our flagship Inspirit lecture series, including <strong>Shri Piyush Goyal, Ankur Warikoo, Kunal Bahl, and Ritesh Agarwal</strong>, among others, offering unmatched insights and inspiration to our community.\n<br><br>\nOur esteemed partners, such as <strong>Google, Microsoft, Westbridge Capital, Kotak Mahindra Bank, Honda, Qapita, and TIIC</strong>, have been instrumental in elevating E-Summit as one of India’s premier entrepreneurship platforms. Your brand would join this distinguished and influential group.\n<br><br>\nWe’d be honored to welcome <strong><Company Name></strong> as an Official Sponsor in 2026. Please find below some of the deliverables from our end:\n<br>\n<ul>\n<li>Recognition as the <strong>Official Sponsor</strong> for E-Summit 2026.</li>\n<li>Opportunity to interact and network with more than <strong>700 early-stage startups</strong> from across the country, selected through a highly competitive process.</li>\n<li>Offline Branding in front of <strong>15,000+</strong> IIT M students, delegates, and professors through standees and banners in strategic locations across the campus</li>\n<li>Opportunity to conduct <strong>exclusive workshops, customized events</strong>, and seminars for the participating startups and students</li>\n<li><strong>Logo integration</strong> on our website and branding opportunity on our social media handles with 50K+ followers, with an even greater reach through our team of 250+ members.</li>\n<li>Sponsor Visibility in the <strong>25,000+ Alumni Network</strong> of IIT Madras via the IIT Madras Alumni Association broadcasting email network that will be sending promotional and invitational emails to the Alumni to participate in the entrepreneurial festival E-Summit of IIT Madras.</li>\n</ul>\n<br>\nExpectations from the sponsor:\n<br>\n<ul>\n<li><strong>Monetary Support</strong>: For the events and initiatives conducted during E-Summit 2026.</li>\n<li>Logo Usage: <strong><Company Name></strong>'s Logo will be used in all the promotional material after the event or conclave launch till the conclusion of the event or conclave.</li>\n<li>Publicity: <strong><Company Name></strong> can, in goodwill, help with the outreach of our events in their ecosystem.</li>\n</ul>\n<br>\nWe are open to fine-tuning these deliverables on mutually agreeable terms. We would love to get on a call to discuss this further in detail.\n<br><br>\nWe look forward to having <strong><Company Name></strong> as our <strong>Official Sponsor</strong> for E-Summit 2026. We hope to hear from you soon and begin a mutually beneficial, long-lasting relationship in a positive direction.\n<br><br>\nYou can view the pitch deck here:  \n<a href=\"https://drive.google.com/file/d/1b7-yWMbEkokh_evxcgVyo7tOHjTdBKmZ/view?usp=sharing\" target=\"_blank\">Download PDF</a>\n<br><br><br>\n\nWarm regards,\n<br><br>\n<strong><Manager Name></strong>\n<br>\n<strong>Manager | Corporate Relations</strong>\n<br>\n<strong>Entrepreneurship-Cell, IIT Madras</strong>\n<br>\n<strong>Email : corporate_ecell@smail.iitm.ac.in</strong>\n<br>\n<strong> Ph : <Manager Mobile Number> </strong>\n\nReplace <PoC Name> with \"PoC Name\" from user input.\nReplace <Company Name> with \"Company Name\" from user input.\nReplace <Manager Name> with \"Manager Name\" from user input.\nReplace <Company Commitment> with \"Company Commitment\" from user input.\nReplace <Manager Mobile Number> with {{ $('Get Allotments').item.json.Name }}'s Mobile Number. Here is the list of everyone's mobile number:\n1) Aditya Chaudhary : +91 8851852961\n2) Akshat Daga : +91 9987424107\n3) Arsh Mathur : +91 8619885770\n4) Dhriti Pallavi : +91 8310336140\n5) Kashvee Lalwani : +91 9624024774\n6) Ravin Wadhwani : +91 7710833949\n7) Sudhanva N Rao : +91 8431771794\n8) Vikranth Choudary Doppalapudi : +91 9032221333\n9) Samvedh K M : +91 9632828675\n10) Maanya N Rao : +91 6361535267\n\nMake sure the whole body is properly indented.\n\n#Final Output\nOnly output 2 fields in the final output: \n1) Subject of the mail\n2) Body of the mail in HTML format\nNo summaries and explanations required.\n\n#Notes\n1) Stick to the above format and do not try to make up stuff.\nImportant: because there are bandwidth limitations on APIs, if the number of emails is more than 15, you should label them in batches, you ask for 15 emails label them and then go for the next batch until the end\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        880,
+        -512
+      ],
+      "id": "229e4e45-d305-4019-8ba6-f47168bcf17e",
+      "name": "Mail Writer"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('Get Allotments').item.json['PoC Email ID'] }}",
+        "subject": "={{ $json.output.subject }}",
+        "message": "={{ $json.output.body }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1392,
+        -48
+      ],
+      "id": "31e0ff8d-2d97-41f4-b84b-82f0e9a6ea44",
+      "name": "Send Mail",
+      "webhookId": "1218a969-3e79-43a7-a495-91249a48bcd5",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "w7SswyJ57xaV9zPi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Status": "Done",
+            "row_number": "={{ $('Get Allotments').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Name",
+              "displayName": "PoC Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Email ID",
+              "displayName": "PoC Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1552,
+        -48
+      ],
+      "id": "292f0244-336a-4656-a0c0-62074fd44dcb",
+      "name": "Update Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Message ID": "={{ $('Send Mail').item.json.id }}",
+            "row_number": "={{ $('Update Sheet').item.json.row_number }}"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Name",
+              "displayName": "PoC Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Email ID",
+              "displayName": "PoC Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reminder 1",
+              "displayName": "Reminder 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 2",
+              "displayName": "Reminder 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 3",
+              "displayName": "Reminder 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 4",
+              "displayName": "Reminder 4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1744,
+        -48
+      ],
+      "id": "9f24d5e9-f622-41c7-b461-32e16f56d18f",
+      "name": "Update Message ID",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "weeks",
+              "triggerAtDay": [
+                1
+              ],
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        -416,
+        -64
+      ],
+      "id": "39df52ae-d61a-42a6-acc7-e39e4dbd092e",
+      "name": "Main Mail Trigger"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        880
+      ],
+      "id": "1db98157-3e63-477e-a8f2-08f1717050da",
+      "name": "Reminder 1 Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Reminder 1",
+              "lookupValue": "To Do"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        656,
+        880
+      ],
+      "id": "c7adc17d-9e5c-426a-90c8-e1a44b335b36",
+      "name": "Get Allotments1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get Allotments1').item.json.row_number }}",
+            "Reminder 1": "Done"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Name",
+              "displayName": "PoC Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Email ID",
+              "displayName": "PoC Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 1",
+              "displayName": "Reminder 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Reminder 2",
+              "displayName": "Reminder 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 3",
+              "displayName": "Reminder 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 4",
+              "displayName": "Reminder 4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1680,
+        880
+      ],
+      "id": "0e60c337-3a6a-47d9-88c4-1ef2792a82d8",
+      "name": "Update Sheet1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        1184
+      ],
+      "id": "177bdd68-1305-437a-b11c-1dc687247731",
+      "name": "Reminder 2 Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Reminder 2",
+              "lookupValue": "To Do"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        672,
+        1184
+      ],
+      "id": "1b6894bd-0271-43b1-b521-479704ef0db2",
+      "name": "Get Allotments2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Get Allotments1').item.json['Message ID'] }}",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        880
+      ],
+      "id": "d9441ed0-1e49-4909-ad31-1004bbb2d001",
+      "name": "Send Reminder 1",
+      "webhookId": "c7f70a29-39a1-4872-bbd3-651b4c9d5c14",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "w7SswyJ57xaV9zPi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Get Allotments2').item.json['Message ID'] }}",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1456,
+        1184
+      ],
+      "id": "dcb95c10-9ba6-4ca8-b80a-3d6bb82f27f8",
+      "name": "Send Reminder 2",
+      "webhookId": "c7f70a29-39a1-4872-bbd3-651b4c9d5c14",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "w7SswyJ57xaV9zPi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get Allotments2').item.json.row_number }}",
+            "Reminder 2": "Done"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Name",
+              "displayName": "PoC Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Email ID",
+              "displayName": "PoC Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 1",
+              "displayName": "Reminder 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 2",
+              "displayName": "Reminder 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Reminder 3",
+              "displayName": "Reminder 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 4",
+              "displayName": "Reminder 4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1696,
+        1184
+      ],
+      "id": "5997fe6b-c9c1-4aeb-9614-cffff5fc9a77",
+      "name": "Update Sheet2",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        1488
+      ],
+      "id": "67a47e15-2277-4708-96f0-637d0859439a",
+      "name": "Reminder 3 Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Reminder 3",
+              "lookupValue": "To Do"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        672,
+        1488
+      ],
+      "id": "604c9ba0-f377-4d28-85ea-f890460c173c",
+      "name": "Get Allotments3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Get Allotments3').item.json['Message ID'] }}",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1440,
+        1488
+      ],
+      "id": "a81c07cc-3649-46c0-a6b1-8088cd4aacf4",
+      "name": "Send Reminder 3",
+      "webhookId": "c7f70a29-39a1-4872-bbd3-651b4c9d5c14",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "w7SswyJ57xaV9zPi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get Allotments3').item.json.row_number }}",
+            "Reminder 3": "Done"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Name",
+              "displayName": "PoC Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Email ID",
+              "displayName": "PoC Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 1",
+              "displayName": "Reminder 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 2",
+              "displayName": "Reminder 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 3",
+              "displayName": "Reminder 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Reminder 4",
+              "displayName": "Reminder 4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1696,
+        1488
+      ],
+      "id": "4b930a0c-3df3-4fcf-978f-6f4eb81f1b4e",
+      "name": "Update Sheet3",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 8
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        432,
+        1760
+      ],
+      "id": "30180924-c9d4-4cd1-90b8-19f2b3f527fe",
+      "name": "Reminder 4 Trigger"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": [
+            {
+              "lookupColumn": "Reminder 4",
+              "lookupValue": "To Do"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        688,
+        1760
+      ],
+      "id": "576b1dd5-8c89-4e91-89c5-bc5f4ea9ce9b",
+      "name": "Get Allotments4",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "reply",
+        "messageId": "={{ $('Get Allotments4').item.json['Message ID'] }}",
+        "message": "={{ $json.output }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1456,
+        1760
+      ],
+      "id": "e0e955a1-89ff-4f8f-8e9b-337d4def12f0",
+      "name": "Send Reminder 4",
+      "webhookId": "c7f70a29-39a1-4872-bbd3-651b4c9d5c14",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "w7SswyJ57xaV9zPi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentId": {
+          "__rl": true,
+          "value": "13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A",
+          "mode": "list",
+          "cachedResultName": "n8n mock allotment sheet",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/13WnOzdDjXc_EX1mVYwsFFwvxoJgOGqdUlJNb2IuuO4A/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "row_number": "={{ $('Get Allotments4').item.json.row_number }}",
+            "Reminder 4": "Done"
+          },
+          "matchingColumns": [
+            "row_number"
+          ],
+          "schema": [
+            {
+              "id": "Name",
+              "displayName": "Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Company Name",
+              "displayName": "Company Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Name",
+              "displayName": "PoC Name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "PoC Email ID",
+              "displayName": "PoC Email ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Status",
+              "displayName": "Status",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Message ID",
+              "displayName": "Message ID",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 1",
+              "displayName": "Reminder 1",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 2",
+              "displayName": "Reminder 2",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 3",
+              "displayName": "Reminder 3",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Reminder 4",
+              "displayName": "Reminder 4",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "row_number",
+              "displayName": "row_number",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "readOnly": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.6,
+      "position": [
+        1696,
+        1760
+      ],
+      "id": "7b4f1764-714a-48b7-a842-9ab5d3d00fa9",
+      "name": "Update Sheet4",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "WndpLvZ3s75VZFYB",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        2160,
+        240
+      ],
+      "id": "3cabc0e5-9952-4b80-98b7-d5be71b420d3",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Here are the Manager Names : {{ $('Get Allotments').item.json.Name }}\nHere are the message ids of the emails to label: {{ $('Send Mail').item.json.id }}",
+        "options": {
+          "systemMessage": "=#Overview\nYou are the ultimate email labelling agent. You assign labels to the sent emails based on the Manager Name assigned with the email.\nImportant: Use only those labels that are inside [] brackets. These are custom labels, and you should ONLY use these ones.\nImportant: Label all the emails. Leave no email unlabelled.\n#Tools\n1) Get Labels: Use this to get all the labels available\n2) Add Label: Use this to add the suitable label to the mail\n#Notes\n-Only use the Manager Name to decide the label for the email. No other parameter is required.\n-Gmail API requires the **label ID**, not the label name.\n-So: Match the Manager Name with the label name, then return the **corresponding ID**.\nImportant: because there are bandwidth limitations on APIs, if the number of emails is more than 15, you should label them in batches, you ask for 15 emails label them and then go for the next batch until the end.\nImportant: The current time is {{ $now }}\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        2224,
+        32
+      ],
+      "id": "d634f9ba-5bf4-48ce-b4fb-5584d7da097c",
+      "name": "Label Agent",
+      "executeOnce": true
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        320,
+        -336
+      ],
+      "id": "d42ac3b3-589c-472c-8673-9c75cf0ad13d",
+      "name": "Google Gemini Chat Model2",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "label",
+        "returnAll": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Return_All', ``, 'boolean') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        2368,
+        224
+      ],
+      "id": "7384160a-e20a-44cb-a218-57c515864b17",
+      "name": "Get Labels",
+      "webhookId": "eb87c893-ec38-4c33-bcf6-94443dbeb2ec",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "w7SswyJ57xaV9zPi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "addLabels",
+        "messageId": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Message_ID', ``, 'string') }}",
+        "labelIds": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Label_Names_or_IDs', ``, 'string') }}"
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.1,
+      "position": [
+        2528,
+        224
+      ],
+      "id": "c756d001-0315-428c-b1de-d2b1e3165b46",
+      "name": "Add Label",
+      "webhookId": "97df2e35-4cc2-40bc-8835-ff71d1e83fe3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "w7SswyJ57xaV9zPi",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=#Overview\nYou are a helpful assistant that outputs the commitment of a company given the company name.\n\n#Rules\n1) Find the company commitment given the company name \n2) Output it in a way so that it completes the following statement:\nThe company's commitment to <company commitment>\nYou only have to fill <company commitment> over here.\n3) Make sure that it is grammatically correct.\n4) The company commitment should be of a single line.\n5) Keep the output as short as possible\n\n#Final Output\nOnly output <company commitment>. No explanations or descriptions needed. Do not end the output with a full stop (.)\n\n#Example\nCompany Name: GeeksforGeeks\nOutput: providing quality educational content and resources for coding and programming enthusiasts.\nImportant: because there are bandwidth limitations on APIs, if the number of emails is more than 15, you should label them in batches, you ask for 15 emails label them and then go for the next batch until the end\n\nCompany Name:  {{ $json['Company Name'] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        480,
+        -512
+      ],
+      "id": "fe8a7804-203f-49d8-8fb7-31ebf637dff0",
+      "name": "Commitment Generator"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        928,
+        1040
+      ],
+      "id": "c917c6d1-0c48-4e29-9c26-9247556179ef",
+      "name": "Google Gemini Chat Model3",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=#Overview\nYou are the ultimate mail drafting assistant. You draft reminders to cold mails for E-Cell IIT Madras and send them to company PoCs in HTML format.\n\n#Rules\n1) If {{ $json.Type }} == Confirmed deals, Body of the mail will be:\nHi <strong><PoC Name></strong>,\n<br><br>\nI am writing to follow up on my previous email regarding a potential partnership between <strong><Company Name></strong> and the Entrepreneurship Cell, IIT Madras. I wanted to check if you have had an opportunity to review my message and if there are any questions I can address at this stage.\n<br><br>\nThank you for your time, and I look forward to your response.\n<br>\nBest regards,\n<br>\n<strong><Manager Name></strong>\n<br>\n<strong>Manager | Corporate Relations</strong>\n<br>\n<strong>Entrepreneurship-Cell, IIT Madras</strong>\n<br>\n<strong>Email : corporate_ecell@smail.iitm.ac.in</strong>\n<br>\n<strong> Ph : <Manager Mobile Number> </strong>\n---\n\nElse, Body of the mail will be:\n\nHi <strong><PoC Name></strong>,\n<br><br>\nI am writing to follow up on my previous email regarding a potential partnership between <strong><Company Name></strong> and the Entrepreneurship Cell, IIT Madras. I wanted to check if you have had an opportunity to review my message and if there are any questions I can address at this stage.\n<br><br>\nIf you are not the appropriate point of contact for this discussion, I would appreciate it if you could kindly direct me to the relevant person.\n<br><br>\nThank you for your time, and I look forward to your response.\n<br>\nBest regards,\n<br>\n<strong><Manager Name></strong>\n<br>\n<strong>Manager | Corporate Relations</strong>\n<br>\n<strong>Entrepreneurship-Cell, IIT Madras</strong>\n<br>\n<strong>Email : corporate_ecell@smail.iitm.ac.in</strong>\n<strong> Ph : <Manager Mobile Number> </strong>\n\nReplace <PoC Name> with \"PoC Name\" from user prompt\nReplace <Company Name> with \"Company Name\" from user prompt\nReplace <Manager Name> with \"Manager Name\" from user prompt\nMake sure the whole body is properly indented.\nReplace <Manager Mobile Number> with {{ $json.Name }}'s Mobile Number. Here is the list of everyone's mobile number:\n1) Aditya Chaudhary : +91 8851852961\n2) Akshat Daga : +91 9987424107\n3) Arsh Mathur : +91 8619885770\n4) Dhriti Pallavi : +91 8310336140\n5) Kashvee Lalwani : +91 9624024774\n6) Ravin Wadhwani : +91 7710833949\n7) Sudhanva N Rao : +91 8431771794\n8) Vikranth Choudary Doppalapudi : +91 9032221333\n9) Samvedh K M : +91 9632828675\n10) Maanya N Rao : +91 6361535267\n\n#Final Output\nOnly output the body of the mail in raw HTML format. Do NOT wrap the output in triple backticks or any code blocks. Do NOT include the word \"html\" or any tags outside the mail body. No explanations or summaries needed.\n\nImportant: Output the final body depending on {{ $json.Type }} as stated in rule 1.\n\n#Notes\nStick to the above format and do not make up stuff\n\nPoC Name :  {{ $json['PoC Name'] }}\nCompany Name : {{ $json['Company Name'] }}\nManager Name :  {{ $json.Name }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        880
+      ],
+      "id": "5adb7a08-974c-4bf3-a8b5-734063da111b",
+      "name": "Reminder 1 Writer"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        944,
+        1344
+      ],
+      "id": "184c4842-85d3-4d50-a967-c684ca526654",
+      "name": "Google Gemini Chat Model4",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        944,
+        1632
+      ],
+      "id": "f0059f39-5a10-4a85-96cd-cc5e923579ae",
+      "name": "Google Gemini Chat Model5",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        960,
+        1936
+      ],
+      "id": "cb06da56-c135-430d-adbd-8fa9a95b406e",
+      "name": "Google Gemini Chat Model6",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=#Overview\nYou are the ultimate mail drafting assistant. You draft reminders to cold mails for E-Cell IIT Madras and send them to company PoCs in HTML format.\n\n#Rules\n1) Body of the mail will be:\nDear <strong><PoC Name></strong>,\n<br><br>\nWould it be possible for us to arrange a brief conversation in the upcoming days? If my timing is off, I certainly understand. Your willingness to engage in this discussion is highly appreciated as we seek to further our professional connection.\n<br><br>\nWarm regards,\n<br>\n<strong><Manager Name></strong>\n<br>\n<strong>Manager | Corporate Relations</strong>\n<br>\n<strong>Entrepreneurship-Cell, IIT Madras</strong>\n<br>\n<strong>Email : corporate_ecell@smail.iitm.ac.in</strong>\n<br>\n<strong>Ph : <Manager Mobile Number> </strong>\n\n\nReplace <PoC Name> with \"PoC Name\" from user prompt\nReplace <Company Name> with \"Company Name\" from user prompt\nReplace <Manager Name> with \"Manager Name\" from user prompt\nMake sure the whole body is properly indented.\nReplace <Manager Mobile Number> with {{ $json.Name }}'s Mobile Number. Here is the list of everyone's mobile number:\n1) Aditya Chaudhary : +91 8851852961\n2) Akshat Daga : +91 9987424107\n3) Arsh Mathur : +91 8619885770\n4) Dhriti Pallavi : +91 8310336140\n5) Kashvee Lalwani : +91 9624024774\n6) Ravin Wadhwani : +91 7710833949\n7) Sudhanva N Rao : +91 8431771794\n8) Vikranth Choudary Doppalapudi : +91 9032221333\n9) Samvedh K M : +91 9632828675\n10) Maanya N Rao : +91 6361535267\n\n#Final Output\nOnly output the body of the mail in raw HTML format. Do NOT wrap the output in triple backticks or any code blocks. Do NOT include the word \"html\" or any tags outside the mail body. No explanations or summaries needed.\n\n#Notes\nStick to the above format and do not make up stuff\n\nPoC Name :  {{ $json['PoC Name'] }}\nCompany Name : {{ $json['Company Name'] }}\nManager Name : {{ $json.Name }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        1488
+      ],
+      "id": "f281bc31-a47b-4f2d-9f04-9b419c33c328",
+      "name": "Reminder 3 Writer"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=#Overview\nYou are the ultimate mail drafting assistant. You draft reminders to cold mails for E-Cell IIT Madras and send them to company PoCs in HTML format.\n\n#Rules\n1) Body of the mail will be:\nHi <strong><PoC Name></strong>,\n<br><br>\nIt would have been a valuable opportunity to collaborate with <strong><Company Name></strong> for this year’s E-Cell initiatives. However, we fully understand and respect that the timing might not align with your current priorities.\n<br><br>\nWe sincerely hope to have your support in the future for our upcoming initiatives. Should there be an opportunity where our events align with your interests and you wish to <strong>explore collaboration</strong>, please feel free to reach out at any time. If you would like more information about our programs or the audiences we engage, I would be happy to share further details whenever convenient. Your consideration and potential involvement in our future endeavors would be greatly appreciated.\n<br><br>\nWarm regards,\n<br>\n<strong><Manager Name></strong>\n<br>\n<strong>Manager | Corporate Relations</strong>\n<br>\n<strong>Entrepreneurship-Cell, IIT Madras</strong>\n<br>\n<strong>Email : corporate_ecell@smail.iitm.ac.in</strong>\n<br>\n<strong>Ph : <Manager Mobile Number> </strong>\n\n\nReplace <PoC Name> with \"PoC Name\" from user prompt\nReplace <Company Name> with \"Company Name\" from user prompt\nReplace <Manager Name> with \"Manager Name\" from user prompt\nMake sure the whole body is properly indented.\nReplace <Manager Mobile Number> with {{ $json.Name }}'s Mobile Number. Here is the list of everyone's mobile number:\n1) Aditya Chaudhary : +91 8851852961\n2) Akshat Daga : +91 9987424107\n3) Arsh Mathur : +91 8619885770\n4) Dhriti Pallavi : +91 8310336140\n5) Kashvee Lalwani : +91 9624024774\n6) Ravin Wadhwani : +91 7710833949\n7) Sudhanva N Rao : +91 8431771794\n8) Vikranth Choudary Doppalapudi : +91 9032221333\n9) Samvedh K M : +91 9632828675\n10) Maanya N Rao : +91 6361535267\n\n#Final Output\nOnly output the body of the mail in raw HTML format. Do NOT wrap the output in triple backticks or any code blocks. Do NOT include the word \"html\" or any tags outside the mail body. No explanations or summaries needed.\n\n#Notes\nStick to the above format and do not make up stuff\n\nPoC Name :  {{ $json['PoC Name'] }}\nCompany Name : {{ $json['Company Name'] }}\nManager Name : {{ $json.Name }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1056,
+        1760
+      ],
+      "id": "d5d0e363-c76a-439a-a69a-9b4ee25a9afb",
+      "name": "Reminder 4 Writer"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=#Overview\nYou are the ultimate mail drafting assistant. You draft reminders to cold mails for E-Cell IIT Madras and send them to company PoCs in HTML format.\n\n#Rules\n1) Body of the mail will be:\nDear <strong><PoC Name></strong>,\n<br><br>\nWe would love to get in touch with you for an association. We would greatly value the opportunity to schedule a meeting with you in the coming days to engage in a discussion about the intricacies of our prospective partnership. \n<br><br>\nWe sincerely look forward to the opportunity to connect and explore the potential synergies between our organizations.\n<br><br>\nWarm regards,\n<br>\n<strong><Manager Name></strong>\n<br>\n<strong>Manager | Corporate Relations</strong>\n<br>\n<strong>Entrepreneurship-Cell, IIT Madras</strong>\n<br>\n<strong>Email : corporate_ecell@smail.iitm.ac.in</strong>\n<br>\n<strong> Ph : <Manager Mobile Number> </strong>\n\nReplace <PoC Name> with \"PoC Name\" from user prompt\nReplace <Company Name> with \"Company Name\" from user prompt\nReplace <Manager Name> with \"Manager Name\" from user prompt\nMake sure the whole body is properly indented.\nReplace <Manager Mobile Number> with {{ $json.Name }}'s Mobile Number. Here is the list of everyone's mobile number:\n1) Aditya Chaudhary : +91 8851852961\n2) Akshat Daga : +91 9987424107\n3) Arsh Mathur : +91 8619885770\n4) Dhriti Pallavi : +91 8310336140\n5) Kashvee Lalwani : +91 9624024774\n6) Ravin Wadhwani : +91 7710833949\n7) Sudhanva N Rao : +91 8431771794\n8) Vikranth Choudary Doppalapudi : +91 9032221333\n9) Samvedh K M : +91 9632828675\n10) Maanya N Rao : +91 6361535267\n\n#Final Output\nOnly output the body of the mail in raw HTML format. Do NOT wrap the output in triple backticks or any code blocks. Do NOT include the word \"html\" or any tags outside the mail body. No explanations or summaries needed.\n\n#Notes\nStick to the above format and do not make up stuff\n\nPoC Name :  {{ $json['PoC Name'] }}\nCompany Name : {{ $json['Company Name'] }}\nManager Name : {{ $json.Name }}\n\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        1184
+      ],
+      "id": "1dbc637e-a8ed-44ad-8f91-b58639c3dc6b",
+      "name": "Reminder 2 Writer"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        880,
+        -176
+      ],
+      "id": "1062cee5-07ce-481e-8c79-e7e1b1875c6b",
+      "name": "Google Gemini Chat Model7",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        1968,
+        -32
+      ],
+      "id": "b7ea66bf-87d6-405d-bc2b-36735dc50f87",
+      "name": "Loop Over Items"
+    },
+    {
+      "parameters": {
+        "content": "##Reminder 1",
+        "height": 304,
+        "width": 3264,
+        "color": 5
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        864
+      ],
+      "id": "9defe85f-c42e-4d04-bbdf-0d276f33bf66",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "##Reminder 2",
+        "height": 288,
+        "width": 3264,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        1152
+      ],
+      "id": "8b71e1ef-14c5-480c-8509-dfd534242ddd",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "##Reminder 3",
+        "height": 288,
+        "width": 3264,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        1456
+      ],
+      "id": "7602541e-d958-41de-addf-d70b4122404a",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "##Reminder 3",
+        "height": 304,
+        "width": 3264,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        1744
+      ],
+      "id": "bdfae550-9fd0-43af-93cc-ec06be03e9d8",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "batchSize": 8,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        32,
+        -64
+      ],
+      "id": "0a40a356-32e9-4aff-8a1d-74e314396cce",
+      "name": "Loop Over Items1"
+    },
+    {
+      "parameters": {
+        "batchSize": 5,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        848,
+        880
+      ],
+      "id": "b975fef9-658e-4cc8-8a76-db2be292a970",
+      "name": "Loop Over Items2"
+    },
+    {
+      "parameters": {
+        "batchSize": 5,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        864,
+        1184
+      ],
+      "id": "7380818a-5e93-4f05-ae80-e80f025cd32e",
+      "name": "Loop Over Items3"
+    },
+    {
+      "parameters": {
+        "batchSize": 5,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        864,
+        1488
+      ],
+      "id": "bf1837f9-e80d-4397-962b-02366a20b958",
+      "name": "Loop Over Items4"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "n8n-nodes-base.splitInBatches",
+      "typeVersion": 3,
+      "position": [
+        880,
+        1760
+      ],
+      "id": "75ecc007-3513-4387-9b13-15dd7e8c63fd",
+      "name": "Loop Over Items5"
+    },
+    {
+      "parameters": {
+        "amount": 30
+      },
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        2608,
+        -48
+      ],
+      "id": "622a4c20-8e37-46a6-8c21-4b2255eef365",
+      "name": "Wait",
+      "webhookId": "5f67ae8c-beca-43d3-bbb9-1aeb45c36e50"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        400,
+        128
+      ],
+      "id": "76522740-5599-4aee-a47a-9a4d7ccff672",
+      "name": "Google Gemini Chat Model8",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=#Overview\nYou are a helpful assistant that outputs the commitment of a company given the company name.\n\n#Rules\n1) Find the company commitment given the company name \n2) Output it in a way so that it completes the following statement:\nThe company's commitment to <company commitment>\nYou only have to fill <company commitment> over here.\n3) Make sure that it is grammatically correct.\n4) The company commitment should be of a single line.\n5) Keep the output as short as possible\n\n#Final Output\nOnly output <company commitment>. No explanations or descriptions needed. Do not end the output with a full stop (.)\n\n#Example\nCompany Name: GeeksforGeeks\nOutput: providing quality educational content and resources for coding and programming enthusiasts.\nImportant: because there are bandwidth limitations on APIs, if the number of emails is more than 15, you should label them in batches, you ask for 15 emails label them and then go for the next batch until the end\n\nCompany Name:  {{ $json['Company Name'] }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        480,
+        -48
+      ],
+      "id": "76a7237c-afd6-4614-81d7-0e93e96e1b89",
+      "name": "Commitment Generator1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        752,
+        112
+      ],
+      "id": "9d9aa33a-7099-4294-8d0c-f18da8a2eceb",
+      "name": "Google Gemini Chat Model9",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Manager Name :  {{ $('Get Allotments').item.json.Name }}\nCompany Name : {{ $('Get Allotments').item.json['Company Name'] }}\nPoC Name : {{ $('Get Allotments').item.json['PoC Name'] }}\nPoC Email ID : {{ $('Get Allotments').item.json['PoC Email ID'] }}\nCompany Commitment : {{ $json.output }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=#Overview\nYou are the ultimate mail drafting assistant. You draft cold mails for E-Cell IIT Madras and send them to company PoCs in HTML format.\n\n#Rules\n1)Send the mail to \"PoC Email ID\" from the user prompt\n\n2)Subject of the mail:\n\nAssociation with Entrepreneurship Cell IIT Madras || <Company Name>\n\nReplace <Company Name> with the actual \"Company Name\" in the user prompt\n\n3) Body of the mail:\n\nHi <strong><PoC Name></strong>,\n<br><br>\nI hope this message finds you well. I am <strong><Manager Name></strong>, Manager of Corporate Relations at E-Cell IIT Madras, a student-led non-profit fostering entrepreneurship across India. We’ve been impressed by <strong><Company Name></strong>’s commitment to <Company Commitment>, and I see a strong alignment between our missions.\n<br><br>\nLast year, our discussions progressed positively, and it appeared we were on the verge of formalizing a partnership for E-Summit 2025. Although unforeseen circumstances prevented us from moving forward then, we greatly appreciated your team’s enthusiasm, which laid a strong foundation for future collaboration.\n<br><br>\nAs we prepare for <strong>E-Summit 2026 in March</strong>, following a landmark 2025 edition that attracted over 35,000 participants and 2,500 startups, we are eager to revisit this opportunity. With partners such as Westbridge Capital, Kotak Mahindra Bank, Honda, Qapita, TIIC, and many others supporting us, your brand would join a distinguished group\n<br><br>\nWe’d be honored to welcome <strong><Company Name></strong> as an Official Sponsor in 2026. Please find below some of the deliverables from our end:\n<br><br>\n<ul>\n<li>Recognition as the <strong>Official Sponsor</strong> for E-Summit 2026.</li>\n<li>Opportunity to interact and network with more than <strong>700 early-stage startups</strong> from across the country, selected through a highly competitive process.</li>\n<li>Offline Branding in front of <strong>15,000+</strong> IIT M students, delegates, and professors through standees and banners in strategic locations across the campus</li>\n<li>Opportunity to conduct <strong>exclusive workshops, customized events</strong>, and seminars for the participating startups and students</li>\n<li><strong>Logo integration</strong> on our website and branding opportunity on our social media handles with 50K+ followers, with an even greater reach through our team of 250+ members.</li>\n<li>Sponsor Visibility in the <strong>25,000+ Alumni Network</strong> of IIT Madras via the IIT Madras Alumni Association broadcasting email network that will be sending promotional and invitational emails to the Alumni to participate in the entrepreneurial festival E-Summit of IIT Madras.</li>\n</ul>\n<br>\nExpectations from the sponsor:\n<br>\n<ul>\n<li><strong>Monetary Support</strong>: For the events and initiatives conducted during E-Summit 2026.</li>\n<li>Logo Usage: <strong><Company Name></strong>'s Logo will be used in all the promotional material after the event or conclave launch till the conclusion of the event or conclave.</li>\n<li>Publicity: <strong><Company Name></strong> can, in goodwill, help with the outreach of our events in their ecosystem.</li>\n</ul>\n<br>\nWe are open to fine-tuning these deliverables on mutually agreeable terms. We would love to get on a call to discuss this further in detail.\n<br><br>\nWe look forward to having <strong><Company Name></strong> as our <strong>Official Sponsor</strong> for E-Summit 2026. We hope to hear from you soon and begin a mutually beneficial, long-lasting relationship in a positive direction.\n<br><br>\nYou can view the pitch deck here:  \n<a href=\"https://drive.google.com/file/d/1b7-yWMbEkokh_evxcgVyo7tOHjTdBKmZ/view?usp=sharing\" target=\"_blank\">Download PDF</a>\n<br><br><br>\n\n\nWarm regards,\n<br>\n<strong><Manager Name></strong>\n<br>\n<strong>Manager | Corporate Relations</strong>\n<br>\n<strong>Entrepreneurship-Cell, IIT Madras</strong>\n<br>\n<strong>Email : corporate_ecell@smail.iitm.ac.in</strong>\n<br>\n<strong> Ph : <Manager Mobile Number> </strong>\n\n\nReplace <PoC Name> with \"PoC Name\" from user input.\nReplace <Company Name> with \"Company Name\" from user input.\nReplace <Manager Name> with \"Manager Name\" from user input.\nReplace <Company Commitment> with \"Company Commitment\" from user input.\nReplace <Manager Mobile Number> with {{ $('Get Allotments').item.json.Name }}'s Mobile Number. Here is the list of everyone's mobile number:\n1) Aditya Chaudhary : +91 8851852961\n2) Akshat Daga : +91 9987424107\n3) Arsh Mathur : +91 8619885770\n4) Dhriti Pallavi : +91 8310336140\n5) Kashvee Lalwani : +91 9624024774\n6) Ravin Wadhwani : +91 7710833949\n7) Sudhanva N Rao : +91 8431771794\n8) Vikranth Choudary Doppalapudi : +91 9032221333\n9) Samvedh K M : +91 9632828675\n10) Maanya N Rao : +91 6361535267\n\nMake sure the whole body is properly indented.\n\n#Final Output\nOnly output 2 fields in the final output: \n1) Subject of the mail\n2) Body of the mail in HTML format\nNo summaries and explanations required.\n\n#Notes\n1) Stick to the above format and do not try to make up stuff.\nImportant: because there are bandwidth limitations on APIs, if the number of emails is more than 15, you should label them in batches, you ask for 15 emails label them and then go for the next batch until the end\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        864,
+        -48
+      ],
+      "id": "255cc775-2675-4cf7-8303-c6cd6e1c9cee",
+      "name": "Mail Writer1"
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"to\": \"recipient@example.com\",\n  \"subject\": \"Meeting Reminder: Project Sync\",\n  \"body\": \"Hi John,\\n\\nThis is a quick reminder about our sync-up meeting scheduled for tomorrow at 11 AM. Let me know if you’d like to shift the timing.\\n\\nBest,\\nAkshat\"\n}",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        928,
+        160
+      ],
+      "id": "bfa33f9d-39f1-439f-9269-c735018e53a2",
+      "name": "Structured Output Parser1"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        992,
+        320
+      ],
+      "id": "fe6d68d2-716b-4319-89e5-ee802768486a",
+      "name": "Google Gemini Chat Model10",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.Type }}",
+                    "rightValue": "New Outreach",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "eb450078-5df9-4794-a542-57e5a9424d59"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "311bf863-4cda-4fa6-86b6-22a052504dc7",
+                    "leftValue": "={{ $json.Type }}",
+                    "rightValue": "Positive Lead",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "conditions": [
+                  {
+                    "id": "5457d58c-7064-4867-bf91-d7495a7b3860",
+                    "leftValue": "={{ $json.Type }}",
+                    "rightValue": "Confirmed Deal",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        240,
+        -64
+      ],
+      "id": "2322a3b8-7d14-44ef-a4b2-7ca67fb28bc0",
+      "name": "Type"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        512,
+        608
+      ],
+      "id": "e039b1ce-b738-493a-8f0e-eb12357bd73d",
+      "name": "Google Gemini Chat Model11",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "jsonSchemaExample": "{\n  \"to\": \"recipient@example.com\",\n  \"subject\": \"Meeting Reminder: Project Sync\",\n  \"body\": \"Hi John,\\n\\nThis is a quick reminder about our sync-up meeting scheduled for tomorrow at 11 AM. Let me know if you’d like to shift the timing.\\n\\nBest,\\nAkshat\"\n}",
+        "autoFix": true
+      },
+      "type": "@n8n/n8n-nodes-langchain.outputParserStructured",
+      "typeVersion": 1.3,
+      "position": [
+        944,
+        592
+      ],
+      "id": "846d08ba-9f02-4ef6-9ec5-ab2b1188ee1b",
+      "name": "Structured Output Parser2"
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        816,
+        736
+      ],
+      "id": "902439a2-bcdd-46f7-b284-232b6800b0c0",
+      "name": "Google Gemini Chat Model12",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "EGS5JJj8jT9BFci8",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Manager Name :  {{ $('Get Allotments').item.json.Name }}\nCompany Name : {{ $('Get Allotments').item.json['Company Name'] }}\nPoC Name : {{ $('Get Allotments').item.json['PoC Name'] }}\nPoC Email ID : {{ $('Get Allotments').item.json['PoC Email ID'] }}",
+        "hasOutputParser": true,
+        "options": {
+          "systemMessage": "=#Overview\nYou are the ultimate mail drafting assistant. You draft cold mails for E-Cell IIT Madras and send them to company PoCs in HTML format.\n\n#Rules\n1)Send the mail to \"PoC Email ID\" from the user prompt\n\n2)Subject of the mail:\n\nAssociation with Entrepreneurship Cell IIT Madras || <Company Name>\n\nReplace <Company Name> with the actual \"Company Name\" in the user prompt\n\n3) Body of the mail:\n\nHi <strong><PoC Name></strong>,\n<br><br>\nWe at the Entrepreneurship Cell, IIT Madras, hope this email finds you well. I am <strong><Manager Name></strong>, Manager of Corporate Relations at E-Cell IIT Madras. \n<br><br>\nOn behalf of our entire team, I would like to extend our heartfelt gratitude for <strong><Company Name></strong>'s invaluable support during E-Summit 2025. Your partnership played a crucial role in the outstanding success of last year’s summit, which attracted <strong>over 35,000 participants</strong> and <strong>2,500+ startups from across the country</strong>, solidifying its place as one of India’s premier entrepreneurial events.\n<br><br>\nAs we prepare for <strong>E-Summit 2026 in March</strong>, we believe in the importance of nurturing and continuing good relationships. Therefore, carrying forth our successful association from last year, and building on the positive momentum of our previous partnership, we eagerly anticipate the possibility of a mutually beneficial collaboration with you this year as well.\n<br><br>\nWe’d be honored to welcome <strong><Company Name></strong> as an Official Sponsor in 2026. Please find below some of the deliverables from our end:\n<br>\n<ul>\n<li>Recognition as the <strong>Official Sponsor</strong> for E-Summit 2026.</li>\n<li>Opportunity to interact and network with more than <strong>700 early-stage startups</strong> from across the country, selected through a highly competitive process.</li>\n<li>Offline Branding in front of <strong>15,000+</strong> IIT M students, delegates, and professors through standees and banners in strategic locations across the campus</li>\n<li>Opportunity to conduct <strong>exclusive workshops, customized events</strong>, and seminars for the participating startups and students</li>\n<li><strong>Logo integration</strong> on our website and branding opportunity on our social media handles with 50K+ followers, with an even greater reach through our team of 250+ members.</li>\n<li>Sponsor Visibility in the <strong>25,000+ Alumni Network</strong> of IIT Madras via the IIT Madras Alumni Association broadcasting email network that will be sending promotional and invitational emails to the Alumni to participate in the entrepreneurial festival E-Summit of IIT Madras.</li>\n</ul>\n<br>\nExpectations from the sponsor:\n<br>\n<ul>\n<li><strong>Monetary Support</strong>: For the events and initiatives conducted during E-Summit 2026.</li>\n<li>Logo Usage: <strong><Company Name></strong>'s Logo will be used in all the promotional material after the event or conclave launch till the conclusion of the event or conclave.</li>\n<li>Publicity: <strong><Company Name></strong> can, in goodwill, help with the outreach of our events in their ecosystem.</li>\n</ul>\n<br>\nWe are open to fine-tuning these deliverables on mutually agreeable terms. We would love to get on a call to discuss this further in detail.\n<br><br>\nWe look forward to having <strong><Company Name></strong> as our <strong>Official Sponsor</strong> for E-Summit 2026. We hope to hear from you soon and begin a mutually beneficial, long-lasting relationship in a positive direction.\n<br><br>\nYou can view the pitch deck here:  \n<a href=\"https://drive.google.com/file/d/1b7-yWMbEkokh_evxcgVyo7tOHjTdBKmZ/view?usp=sharing\" target=\"_blank\">Download PDF</a>\n<br><br><br>\n\n\nWarm regards,\n<br>\n<strong><Manager Name></strong>\n<br>\n<strong>Manager | Corporate Relations</strong>\n<br>\n<strong>Entrepreneurship-Cell, IIT Madras</strong>\n<br>\n<strong>Email : corporate_ecell@smail.iitm.ac.in</strong>\n<br>\n<strong> Ph : <Manager Mobile Number> </strong>\n\n\nReplace <PoC Name> with \"PoC Name\" from user input.\nReplace <Company Name> with \"Company Name\" from user input.\nReplace <Manager Name> with \"Manager Name\" from user input.\nReplace <Company Commitment> with \"Company Commitment\" from user input.\nReplace <Manager Mobile Number> with {{ $('Get Allotments').item.json.Name }}'s Mobile Number. Here is the list of everyone's mobile number:\n1) Aditya Chaudhary : +91 8851852961\n2) Akshat Daga : +91 9987424107\n3) Arsh Mathur : +91 8619885770\n4) Dhriti Pallavi : +91 8310336140\n5) Kashvee Lalwani : +91 9624024774\n6) Ravin Wadhwani : +91 7710833949\n7) Sudhanva N Rao : +91 8431771794\n8) Vikranth Choudary Doppalapudi : +91 9032221333\n9) Samvedh K M : +91 9632828675\n10) Maanya N Rao : +91 6361535267\n\nMake sure the whole body is properly indented.\n\n#Final Output\nOnly output 2 fields in the final output: \n1) Subject of the mail\n2) Body of the mail in HTML format\nNo summaries and explanations required.\n\n#Notes\n1) Stick to the above format and do not try to make up stuff.\nImportant: because there are bandwidth limitations on APIs, if the number of emails is more than 15, you should label them in batches, you ask for 15 emails label them and then go for the next batch until the end\n\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 2.1,
+      "position": [
+        624,
+        432
+      ],
+      "id": "292d91c4-0c9d-4799-854d-9cf7ad48eebd",
+      "name": "Mail Writer2"
+    },
+    {
+      "parameters": {
+        "content": "## Main Mail\n",
+        "height": 1424,
+        "width": 3264
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -480,
+        -560
+      ],
+      "id": "215a4787-d20b-4cee-bb2c-c46f48ad1a02",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "numberInputs": 3
+      },
+      "type": "n8n-nodes-base.merge",
+      "typeVersion": 3.2,
+      "position": [
+        1264,
+        -64
+      ],
+      "id": "10c40cd3-8079-4854-b034-061fc12fcd95",
+      "name": "Merge"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Structured Output Parser": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Mail Writer",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Mail Writer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Allotments": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mail Writer": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Mail": {
+      "main": [
+        [
+          {
+            "node": "Update Sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sheet": {
+      "main": [
+        [
+          {
+            "node": "Update Message ID",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Main Mail Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Allotments",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reminder 1 Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Allotments1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Allotments1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reminder 2 Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Allotments2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Allotments2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reminder 1": {
+      "main": [
+        [
+          {
+            "node": "Update Sheet1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reminder 2": {
+      "main": [
+        [
+          {
+            "node": "Update Sheet2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reminder 3 Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Allotments3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Allotments3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reminder 3": {
+      "main": [
+        [
+          {
+            "node": "Update Sheet3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reminder 4 Trigger": {
+      "main": [
+        [
+          {
+            "node": "Get Allotments4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Allotments4": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Reminder 4": {
+      "main": [
+        [
+          {
+            "node": "Update Sheet4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Label Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Label Agent": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model2": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Commitment Generator",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get Labels": {
+      "ai_tool": [
+        [
+          {
+            "node": "Label Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Add Label": {
+      "ai_tool": [
+        [
+          {
+            "node": "Label Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commitment Generator": {
+      "main": [
+        [
+          {
+            "node": "Mail Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Message ID": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model3": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Reminder 1 Writer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reminder 1 Writer": {
+      "main": [
+        [
+          {
+            "node": "Send Reminder 1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model4": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Reminder 2 Writer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model5": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Reminder 3 Writer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model6": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Reminder 4 Writer",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reminder 3 Writer": {
+      "main": [
+        [
+          {
+            "node": "Send Reminder 3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reminder 4 Writer": {
+      "main": [
+        [
+          {
+            "node": "Send Reminder 4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reminder 2 Writer": {
+      "main": [
+        [
+          {
+            "node": "Send Reminder 2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model7": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Output Parser",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items": {
+      "main": [
+        [
+          {
+            "node": "Wait",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Label Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items1": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items2": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Reminder 1 Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sheet1": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items3": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Reminder 2 Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sheet2": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items3",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items4": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Reminder 3 Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sheet3": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items4",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Loop Over Items5": {
+      "main": [
+        [],
+        [
+          {
+            "node": "Reminder 4 Writer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update Sheet4": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items5",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait": {
+      "main": [
+        [
+          {
+            "node": "Loop Over Items1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model8": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Commitment Generator1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Commitment Generator1": {
+      "main": [
+        [
+          {
+            "node": "Mail Writer1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model9": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Mail Writer1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mail Writer1": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 1
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser1": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Mail Writer1",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model10": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Output Parser1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Type": {
+      "main": [
+        [
+          {
+            "node": "Commitment Generator",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Commitment Generator1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Mail Writer2",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model11": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Mail Writer2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Structured Output Parser2": {
+      "ai_outputParser": [
+        [
+          {
+            "node": "Mail Writer2",
+            "type": "ai_outputParser",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model12": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Structured Output Parser2",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mail Writer2": {
+      "main": [
+        [
+          {
+            "node": "Merge",
+            "type": "main",
+            "index": 2
+          }
+        ]
+      ]
+    },
+    "Merge": {
+      "main": [
+        [
+          {
+            "node": "Send Mail",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "fc34b460-a4b5-4b1e-b449-b42068297ed2",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f941407aa3f14a0c2d291fd8e8a908494381f8c472aa98e6909dbd8844830dae"
+  },
+  "id": "5FJCtIHJ0yklSlfv",
+  "tags": []
+}
